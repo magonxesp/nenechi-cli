@@ -1,5 +1,5 @@
 use glob::Pattern;
-use log::{info, warn};
+use log::{trace, warn};
 use std::{env, io};
 use std::error::Error;
 use std::ffi::OsStr;
@@ -58,7 +58,7 @@ pub fn symlink_file(original: &Path, link: &Path) -> io::Result<()> {
     }
 
     if fs::symlink_metadata(link).is_ok() {
-        info!(
+        trace!(
             "symbolic link already exists, creation is not necessary: {}",
             link.display()
         );
@@ -73,7 +73,7 @@ pub fn symlink_file(original: &Path, link: &Path) -> io::Result<()> {
 
     match result {
         Ok(()) => {
-            info!(
+            trace!(
                 "created symbolic link: {} -> {}",
                 link.display(),
                 original.display()
@@ -81,7 +81,7 @@ pub fn symlink_file(original: &Path, link: &Path) -> io::Result<()> {
             Ok(())
         }
         Err(error) if error.kind() == ErrorKind::AlreadyExists => {
-            info!(
+            trace!(
                 "symbolic link already exists, creation is not necessary: {}",
                 link.display()
             );
